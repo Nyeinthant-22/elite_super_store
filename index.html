@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE - Luxury Shopping Myanmar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+        :root {
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-blur: blur(20px);
+            --luxury-glow: 0 0 25px rgba(129, 140, 248, 0.4);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Padauk', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a, #020617);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+            box-shadow: var(--luxury-glow);
+        }
+
+        .nav-blur {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .luxury-gradient-text {
+            background: linear-gradient(to right, #818cf8, #c084fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(192, 132, 252, 0.3));
+        }
+
+        .btn-luxury {
+            background: linear-gradient(45deg, #4f46e5, #9333ea, #db2777);
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease infinite;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .btn-luxury:hover {
+            box-shadow: 0 15px 35px -5px rgba(147, 51, 234, 0.7);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Responsive Floating Sakura Petals */
+        @keyframes sakura-float-lux {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+                filter: drop-shadow(0 10px 15px rgba(129, 140, 248, 0.2)) brightness(1.1) saturate(1.2);
+            }
+
+            33% {
+                transform: translateY(-25px) rotate(15deg) scale(1.05);
+                filter: drop-shadow(0 20px 30px rgba(192, 132, 252, 0.4)) brightness(1.3) saturate(1.4);
+            }
+
+            66% {
+                transform: translateX(15px) rotate(-10deg) scale(0.95);
+                filter: drop-shadow(0 10px 15px rgba(232, 121, 249, 0.3)) brightness(1.2) saturate(1.3);
+            }
+        }
+
+        .sakura-img {
+            position: absolute;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform, filter;
+            object-fit: contain;
+        }
+
+        /* Mobile specific sizes for petals */
+        .sakura-1 {
+            top: 5%;
+            left: 3%;
+            width: 50px;
+            animation: sakura-float-lux 9s ease-in-out infinite;
+        }
+
+        .sakura-2 {
+            top: 10%;
+            right: 5%;
+            width: 60px;
+            animation: sakura-float-lux 12s ease-in-out infinite reverse;
+        }
+
+        .sakura-3 {
+            bottom: 5%;
+            left: 3%;
+            width: 70px;
+            animation: sakura-float-lux 10s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        .sakura-4 {
+            bottom: 8%;
+            right: 7%;
+            width: 70px;
+            animation: sakura-float-lux 14s ease-in-out infinite;
+            animation-delay: 2.5s;
+        }
+
+        @media (min-width: 768px) {
+            .sakura-1 {
+                width: 90px;
+            }
+
+            .sakura-2 {
+                width: 110px;
+            }
+
+            .sakura-3 {
+                width: 100px;
+            }
+
+            .sakura-4 {
+                width: 130px;
+            }
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: orb-pulse 8s infinite alternate;
+        }
+
+        @keyframes orb-pulse {
+            from {
+                transform: scale(1);
+                opacity: 0.2;
+            }
+
+            to {
+                transform: scale(1.4);
+                opacity: 0.4;
+            }
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .ambient-light {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-indigo-500/30">
+
+    <div class="ambient-light top-[-100px] left-[-100px]"></div>
+    <div class="ambient-light bottom-[-100px] right-[-100px]"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2 sm:gap-3 cursor-pointer" onclick="showPage('home')">
+                <div class="bg-indigo-600/20 p-1.5 sm:p-2 rounded-lg sm:rounded-xl border border-indigo-500/30">
+                    <svg class="w-5 h-5 sm:w-6 h-6 text-indigo-400" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                </div>
+                <span class="text-xl sm:text-2xl font-black tracking-tighter uppercase italic">ELITE<span
+                        class="text-indigo-500">STORE</span></span>
+            </div>
+
+            <button onclick="showPage('cart')"
+                class="relative p-2 sm:p-3 text-slate-300 hover:bg-white/10 rounded-full transition-all group">
+                <svg class="w-6 h-6 sm:w-7 h-7 group-hover:text-indigo-400 transition-colors" fill="none"
+                    stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                    </path>
+                </svg>
+                <span id="cart-count"
+                    class="absolute top-1 right-1 bg-indigo-500 text-white text-[10px] font-bold w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center rounded-full border border-slate-900 hidden">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Categories Scroller -->
+    <div
+        class="border-b border-white/5 overflow-x-auto hide-scrollbar sticky top-16 sm:top-20 z-40 bg-slate-950/40 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex space-x-6 sm:space-x-8 py-3 sm:py-5 text-xs sm:text-sm font-semibold tracking-wide text-slate-400 whitespace-nowrap"
+            id="category-list"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 w-full">
+
+        <!-- Home Section -->
+        <section id="page-home" class="page-content">
+            <!-- Hero Banner -->
+            <div
+                class="mb-12 sm:mb-16 rounded-[2rem] sm:rounded-[3.5rem] glass-panel p-8 sm:p-16 md:p-24 text-white relative overflow-hidden min-h-[400px] sm:min-h-[500px] md:min-h-[600px] flex items-center border border-white/10 shadow-2xl">
+
+                <!-- Enhanced Sakura Petals (Sources: fallback to SVG if missing) -->
+                <img src="./img/Untitled design (6).png" alt="Sakura" class="sakura-img sakura-1"
+                    onerror="this.src='https://www.svgrepo.com/show/396263/cherry-blossom.svg'">
+                <img src="./img/Untitled design (9).png" alt="Sakura" class="sakura-img sakura-2"
+                    onerror="this.src='https://www.svgrepo.com/show/396263/cherry-blossom.svg'">
+                <img src="./img/Untitled design (10).png" alt="Sakura" class="sakura-img sakura-3"
+                    onerror="this.src='https://www.svgrepo.com/show/396263/cherry-blossom.svg'">
+                <img src="./img/Untitled design (11).png" alt="Sakura" class="sakura-img sakura-4"
+                    onerror="this.src='https://www.svgrepo.com/show/396263/cherry-blossom.svg'">
+
+                <!-- Ambient Orbs -->
+                <div class="orb w-32 h-32 sm:w-64 sm:h-64 bg-indigo-600/20 top-5 right-5 sm:top-10 sm:right-10"></div>
+                <div class="orb w-24 h-24 sm:w-48 sm:h-48 bg-purple-600/10 bottom-5 left-5 sm:bottom-10 sm:left-10"
+                    style="animation-delay: -2s;"></div>
+
+                <div class="relative z-20 max-w-2xl">
+                    <span
+                        class="inline-block mb-4 sm:mb-6 px-3 sm:px-5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] sm:text-xs font-bold uppercase tracking-widest border border-indigo-500/30 backdrop-blur-sm">
+                        Elite Shopping Experience
+                    </span>
+                    <h1
+                        class="text-4xl sm:text-6xl md:text-8xl font-black mb-4 sm:mb-5 leading-[1.1] luxury-gradient-text tracking-tighter">
+                        Premium<br>Lifestyle
+                    </h1>
+                    <p class="text-indigo-200 text-lg sm:text-2xl md:text-3xl font-bold mb-6 sm:mb-8 tracking-wide">
+                        အဆင့်အတန်းမြင့်မားသော ဘဝနေထိုင်မှု</p>
+                    <p
+                        class="text-slate-400 text-sm sm:text-base md:text-xl mb-8 sm:mb-12 leading-relaxed font-medium max-w-lg">
+                        ကမ္ဘာကျော် အမှတ်တံဆိပ်များနှင့် အရည်အသွေးမြင့် ပစ္စည်းများကို စိတ်ချယုံကြည်စွာ ဝယ်ယူနိုင်ပါသည်။
+                    </p>
+                    <div class="flex justify-center ">
+                        <button onclick="document.getElementById('product-grid').scrollIntoView({behavior: 'smooth'})"
+                            class="btn-luxury px-4 sm:px-6 py-2 sm:py-3 rounded-xl sm:rounded-2xl font-black text-base sm:text-lg uppercase tracking-widest w-50 sm:w-auto">
+                            Shop Collection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Title Area -->
+            <div class="flex items-center justify-between mb-8 sm:mb-12">
+                <h2 id="category-title" class="text-2xl sm:text-4xl font-bold text-white tracking-tight">အထူးပစ္စည်းများ
+                </h2>
+                <div class="h-[1px] flex-1 bg-white/10 mx-4 sm:mx-8 hidden sm:block"></div>
+            </div>
+
+            <!-- Grid: Responsive columns -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8" id="product-grid">
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="page-cart" class="page-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-4 sm:gap-6 mb-8 sm:mb-12">
+                    <button onclick="showPage('home')"
+                        class="p-3 sm:p-4 glass-panel hover:bg-white/10 rounded-xl sm:rounded-2xl transition-all">
+                        <svg class="w-5 h-5 sm:w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <h2 class="text-3xl sm:text-4xl font-black luxury-gradient-text">စျေးဝယ်လှည်း</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-10">
+                    <div class="lg:col-span-2 space-y-4 sm:space-y-6" id="cart-items-list"></div>
+                    <div
+                        class="glass-panel p-6 sm:p-8 rounded-[2rem] sm:rounded-[3rem] h-fit sticky top-24 border border-white/10">
+                        <h3 class="text-lg font-bold mb-4 sm:mb-6 text-slate-300">Order Summary</h3>
+                        <div
+                            class="flex justify-between py-4 sm:py-6 text-2xl sm:text-3xl font-black border-t border-white/5">
+                            <span class="text-slate-400 text-sm sm:text-lg font-normal">စုစုပေါင်း</span>
+                            <span id="summary-total" class="luxury-gradient-text text-xl sm:text-3xl">0 KS</span>
+                        </div>
+                        <button onclick="showPage('checkout')" id="checkout-btn"
+                            class="w-full btn-luxury py-4 sm:py-5 rounded-xl sm:rounded-2xl font-bold text-base sm:text-lg mt-4">
+                            ငွေချေစနစ်သို့ သွားရန်
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Section -->
+        <section id="page-checkout" class="page-content hidden">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
+                <div class="space-y-6 sm:space-y-8">
+                    <div class="glass-panel p-6 sm:p-8 rounded-[2rem] sm:rounded-[3rem] border border-white/10">
+                        <h2
+                            class="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 luxury-gradient-text text-center sm:text-left">
+                            Payment Methods</h2>
+                        <div class="space-y-4 sm:space-y-5">
+                            <!-- Payment Cards: Optimized for mobile -->
+                            <div
+                                class="glass-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl flex items-center justify-between border-l-4 border-l-blue-500">
+                                <div class="flex items-center gap-3 sm:gap-5">
+                                    <div
+                                        class="w-10 h-10 sm:w-14 sm:h-14 bg-blue-600 rounded-lg sm:rounded-2xl flex items-center justify-center font-black text-[10px] sm:text-sm">
+                                        KPay</div>
+                                    <div class="min-w-0">
+                                        <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">KBZ
+                                            Pay</p>
+                                        <p class="text-base sm:text-xl font-black text-white truncate" id="kpay-num">09
+                                            777 888 999</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyText('09 777 888 999')"
+                                    class="p-2 sm:p-4 bg-white/5 hover:bg-white/15 rounded-xl transition-all">
+                                    <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div
+                                class="glass-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl flex items-center justify-between border-l-4 border-l-yellow-500">
+                                <div class="flex items-center gap-3 sm:gap-5">
+                                    <div
+                                        class="w-10 h-10 sm:w-14 sm:h-14 bg-yellow-500 rounded-lg sm:rounded-2xl flex items-center justify-center font-black text-[10px] sm:text-sm text-black">
+                                        Wave</div>
+                                    <div class="min-w-0">
+                                        <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Wave
+                                            Money</p>
+                                        <p class="text-base sm:text-xl font-black text-white truncate" id="wave-num">09
+                                            999 888 777</p>
+                                    </div>
+                                </div>
+                                <button onclick="copyText('09 999 888 777')"
+                                    class="p-2 sm:p-4 bg-white/5 hover:bg-white/15 rounded-xl transition-all">
+                                    <svg class="w-5 h-5 text-yellow-300" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="glass-panel p-6 sm:p-10 rounded-[2.5rem] sm:rounded-[3.5rem] border border-white/10 shadow-2xl">
+                    <h2 class="text-2xl sm:text-3xl font-black mb-6 sm:mb-10 text-white text-center sm:text-left">
+                        Shipping Details</h2>
+                    <form id="checkout-form" class="space-y-4 sm:space-y-6">
+                        <input type="text" id="cust-name" placeholder="အမည်" required
+                            class="w-full p-4 sm:p-6 bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl focus:border-indigo-500 outline-none text-white font-bold">
+                        <input type="tel" id="cust-phone" placeholder="ဖုန်းနံပါတ်" required
+                            class="w-full p-4 sm:p-6 bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl focus:border-indigo-500 outline-none text-white font-bold">
+                        <textarea id="cust-address" placeholder="ပို့ဆောင်ရမည့် လိပ်စာ" required rows="3"
+                            class="w-full p-4 sm:p-6 bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl focus:border-indigo-500 outline-none resize-none text-white font-bold"></textarea>
+
+                        <div id="drop-zone"
+                            class="glass-card p-6 sm:p-10 rounded-2xl sm:rounded-3xl flex flex-col items-center justify-center cursor-pointer border-dashed border-2 border-white/20 hover:border-indigo-500 transition-all relative">
+                            <input type="file" id="cust-receipt" accept="image/*" required
+                                class="absolute inset-0 opacity-0 cursor-pointer">
+                            <div id="upload-preview" class="text-center">
+                                <div class="bg-indigo-500/10 p-3 rounded-full mb-2 inline-block">
+                                    <svg class="w-6 h-6 sm:w-8 h-8 text-indigo-400" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <p class="text-[10px] sm:text-xs font-black text-slate-300 uppercase tracking-widest">
+                                    Upload Receipt</p>
+                            </div>
+                        </div>
+                        <button type="submit" id="submit-order-btn"
+                            class="w-full btn-luxury py-4 sm:py-6 rounded-xl sm:rounded-[2rem] font-black text-base sm:text-xl uppercase tracking-widest">Confirm
+                            Purchase</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-slate-950/60 border-t border-white/5 mt-12 py-12 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 sm:gap-8">
+            <div class="md:col-span-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-indigo-600/20 p-2 rounded-xl border border-indigo-500/30">
+                        <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter italic uppercase">ELITE<span
+                            class="text-indigo-500">STORE</span></span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    Luxury defined, convenience delivered. Experience premium shopping at its finest in Myanmar.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#"
+                        class="p-2 bg-white/5 rounded-lg hover:bg-indigo-500/20 transition-colors text-slate-400 hover:text-indigo-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+                    <a href="#"
+                        class="p-2 bg-white/5 rounded-lg hover:bg-indigo-500/20 transition-colors text-slate-400 hover:text-indigo-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="text-white font-bold mb-6 tracking-wide">Quick Links</h4>
+                <ul class="space-y-4 text-slate-400 text-sm">
+                    <li><a href="#" onclick="showPage('home')" class="hover:text-indigo-400 transition-colors">Home</a>
+                    </li>
+                    <li><a href="#" class="hover:text-indigo-400 transition-colors">Best Sellers</a></li>
+                    <li><a href="#" class="hover:text-indigo-400 transition-colors">New Arrivals</a></li>
+                    <li><a href="#" class="hover:text-indigo-400 transition-colors">Collections</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="text-white font-bold mb-6 tracking-wide">Support</h4>
+                <ul class="space-y-4 text-slate-400 text-sm">
+                    <li><a href="#" class="hover:text-indigo-400 transition-colors">Shipping Info</a></li>
+                    <li><a href="#" class="hover:text-indigo-400 transition-colors">Returns</a></li>
+                    <li><a href="#" class="hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-indigo-400 transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-1">
+                <h4 class="text-white font-bold mb-6 tracking-wide">Contact Us</h4>
+                <p class="text-slate-400 text-sm mb-4">Yangon, Myanmar</p>
+                <p class="text-slate-400 text-sm mb-4">support@elitestore.com</p>
+                <p class="text-indigo-400 font-bold">+95 9 777 888 999</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 text-center">
+            <p class="text-slate-500 text-xs font-bold uppercase tracking-[0.3em]">
+                &copy; 2024 ELITE LUXURY STORE. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modals & Toasts -->
+    <div id="success-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-xl hidden p-4">
+        <div
+            class="glass-panel p-10 sm:p-16 rounded-[3rem] sm:rounded-[4rem] max-w-sm w-full text-center border border-white/20">
+            <div
+                class="w-20 h-20 sm:w-24 sm:h-24 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-8 border border-green-500/30">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-green-400" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-3xl sm:text-4xl font-black mb-4 luxury-gradient-text">Success!</h3>
+            <p class="text-slate-400 text-base sm:text-lg mb-8 sm:mb-10 leading-relaxed">အော်ဒါတင်ခြင်း
+                အောင်မြင်ပါသည်။<br>မကြာမီ ဆက်သွယ်ပေးပါမည်။</p>
+            <button onclick="location.reload()"
+                class="w-full btn-luxury py-4 sm:py-5 rounded-xl sm:rounded-2xl font-black text-base sm:text-lg">Continue
+                Shopping</button>
+        </div>
+    </div>
+
+    <div id="toast"
+        class="fixed bottom-10 left-1/2 -translate-x-1/2 px-6 sm:px-8 py-3 sm:py-4 glass-panel rounded-full text-xs sm:text-sm font-black text-indigo-300 opacity-0 translate-y-10 z-[200] transition-all border border-indigo-500/30">
+        COPIED TO CLIPBOARD</div>
+
+    <script>
+        const TG_BOT_TOKEN = "8781685921:AAHjSbbMORY3SejJW7dAh-7Vplkw4B3kd8w"; // Placeholder - Add your bot token
+        const TG_CHAT_ID = "5095381883";   // Placeholder - Add your chat ID
+
+        const products = [
+            { id: 1, name: "iPhone 15 Pro Max", cat: "Electronics", price: 5600000, img: "https://i.pinimg.com/1200x/83/40/7f/83407f673df839f1b8c256e207f7548e.jpg" },
+            { id: 2, name: "Sony WH-1000XM5", cat: "Electronics", price: 1100000, img: "https://i.pinimg.com/736x/46/03/31/460331037248b5e218a586907a3f3fb9.jpg" },
+            { id: 3, name: "Luxury Handbag", cat: "Fashion", price: 850000, img: "https://i.pinimg.com/webp80/1200x/80/93/33/809333caeaebcdcb0902a8feca8d98e7.webp" },
+            { id: 4, name: "Designer Sunglasses", cat: "Fashion", price: 450000, img: "https://i.pinimg.com/1200x/62/0b/5f/620b5f00288e18f93a04369e36c23c74.jpg" },
+            { id: 5, name: "Mechanical Keyboard", cat: "Electronics", price: 350000, img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=800&q=80" },
+            { id: 6, name: "Modern Desk Lamp", cat: "Home", price: 120000, img: "https://i.pinimg.com/1200x/e3/be/23/e3be239bc0a767a24e32e5680e407500.jpg" },
+            { id: 7, name: "Air Purifier", cat: "Home", price: 680000, img: "https://i.pinimg.com/736x/85/a3/4a/85a34a4782312e477eb90d9e2cdc97ab.jpg" },
+            { id: 8, name: "Premium Watch", cat: "Fashion", price: 1250000, img: "https://i.pinimg.com/736x/2f/81/cd/2f81cdb83b32bc3eba99a400e343806f.jpg" }
+        ];
+
+        let cart = [];
+        let currentCat = "All";
+
+        function init() {
+            renderCats();
+            renderProducts();
+            setupFileUpload();
+            document.getElementById('checkout-form').addEventListener('submit', handleOrder);
+        }
+
+        function copyText(val) {
+            const el = document.createElement('textarea');
+            el.value = val;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-10'), 2000);
+        }
+
+        function setupFileUpload() {
+            const input = document.getElementById('cust-receipt');
+            const preview = document.getElementById('upload-preview');
+            input.onchange = () => {
+                if (input.files && input.files[0]) preview.innerHTML = `<p class="text-indigo-400 font-black text-[10px] animate-pulse">${input.files[0].name.toUpperCase()} SELECTED</p>`;
+            };
+        }
+
+        function renderCats() {
+            const cats = ["All", "အီလက်ထရွန်နစ်", "ဖက်ရှင်", "အိမ်သုံးပစ္စည်း"];
+            const el = document.getElementById('category-list');
+            el.innerHTML = cats.map(c => `
+                <button onclick="setCat('${c}')" class="transition-all relative py-2 font-bold tracking-widest ${c === currentCat ? 'text-indigo-400' : 'hover:text-slate-200'}">
+                    ${c}${c === currentCat ? '<span class="absolute bottom-0 left-0 w-full h-[2px] sm:h-[3px] bg-indigo-500 rounded-full shadow-[0_0_8px_rgba(79,70,229,0.8)]"></span>' : ''}
+                </button>
+            `).join('');
+        }
+
+        function setCat(c) {
+            currentCat = c; renderCats(); renderProducts();
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('product-grid');
+            const catMapReverse = { "အီလက်ထရွန်နစ်": "Electronics", "ဖက်ရှင်": "Fashion", "အိမ်သုံးပစ္စည်း": "Home" };
+            const items = currentCat === 'All' ? products : products.filter(p => p.cat === catMapReverse[currentCat]);
+            container.innerHTML = items.map(p => `
+                <div class="glass-card p-4 sm:p-5 rounded-3xl sm:rounded-[2.5rem] flex flex-col group border border-white/5">
+                    <div class="h-48 sm:h-64 rounded-2xl sm:rounded-[2rem] overflow-hidden mb-4 sm:mb-6 relative">
+                        <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="px-1">
+                        <span class="text-[9px] sm:text-[10px] font-black text-indigo-400/80 uppercase tracking-widest mb-1 block">${p.cat}</span>
+                        <h3 class="font-bold text-lg sm:text-xl mb-3 text-white truncate">${p.name}</h3>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xl sm:text-2xl font-black luxury-gradient-text">${p.price.toLocaleString()} KS</span>
+                            <button onclick="addToCart(${p.id})" class="p-2 sm:p-3 bg-white/5 hover:bg-indigo-600/20 rounded-xl sm:rounded-2xl border border-white/10 text-indigo-400 transition-all active:scale-90">
+                                <svg class="w-5 h-5 sm:w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(pid) {
+            const p = products.find(i => i.id === pid);
+            const exists = cart.find(i => i.id === pid);
+            if (exists) exists.qty++; else cart.push({ ...p, qty: 1 });
+            updateCartUI();
+        }
+
+        function updateQty(pid, delta) {
+            const item = cart.find(i => i.id === pid);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== pid);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            const badge = document.getElementById('cart-count');
+            badge.innerText = count; badge.classList.toggle('hidden', count === 0);
+            const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            document.getElementById('summary-total').innerText = `${total.toLocaleString()} KS`;
+            const list = document.getElementById('cart-items-list');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<div class="glass-panel p-10 sm:p-20 rounded-[2rem] sm:rounded-[4rem] text-center">
+                    <p class="text-base sm:text-xl font-bold text-slate-500 italic">စျေးဝယ်လှည်းထဲတွင် ဘာမှမရှိသေးပါ</p>
+                </div>`;
+                document.getElementById('checkout-btn').classList.add('hidden');
+            } else {
+                document.getElementById('checkout-btn').classList.remove('hidden');
+                list.innerHTML = cart.map(i => `
+                    <div class="glass-card p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] flex items-center gap-4 sm:gap-6 border border-white/5">
+                        <img src="${i.img}" class="w-16 h-16 sm:w-24 sm:h-24 object-cover rounded-xl sm:rounded-2xl">
+                        <div class="flex-1 min-w-0">
+                            <div class="font-black text-sm sm:text-xl text-white truncate mb-1">${i.name}</div>
+                            <div class="text-indigo-400 font-black text-sm sm:text-lg">${i.price.toLocaleString()} KS</div>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-4 bg-white/5 p-1.5 sm:p-2 rounded-xl">
+                            <button onclick="updateQty(${i.id}, -1)" class="w-6 h-6 sm:w-10 sm:h-10 flex items-center justify-center hover:bg-white/10 rounded-lg transition-colors font-bold text-lg">-</button>
+                            <span class="font-black text-sm sm:text-lg min-w-[16px] text-center">${i.qty}</span>
+                            <button onclick="updateQty(${i.id}, 1)" class="w-6 h-6 sm:w-10 sm:h-10 flex items-center justify-center hover:bg-white/10 rounded-lg transition-colors font-bold text-lg">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${id}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function handleOrder(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-order-btn');
+            const fileInput = document.getElementById('cust-receipt');
+
+            if (!TG_BOT_TOKEN) {
+                alert("Please configure Telegram Bot Token and Chat ID in the script.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "PROCESSING...";
+
+            const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            let caption = `💎 **NEW ELITE ORDER**\n\n`;
+            caption += `👤 **Customer:** ${document.getElementById('cust-name').value}\n`;
+            caption += `📞 **Phone:** ${document.getElementById('cust-phone').value}\n`;
+            caption += `📍 **Address:** ${document.getElementById('cust-address').value}\n\n`;
+            caption += `📦 **Items:**\n`;
+            cart.forEach(i => caption += `• ${i.name} (${i.qty}x) - ${(i.price * i.qty).toLocaleString()} KS\n`);
+            caption += `\n💰 **TOTAL:** ${total.toLocaleString()} KS`;
+
+            const fd = new FormData();
+            fd.append('chat_id', TG_CHAT_ID);
+            fd.append('photo', fileInput.files[0]);
+            fd.append('caption', caption);
+            fd.append('parse_mode', 'Markdown');
+
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: fd });
+                if (res.ok) {
+                    document.getElementById('success-modal').classList.remove('hidden');
+                    cart = [];
+                } else { throw new Error(); }
+            } catch (err) { alert("An error occurred. Check console."); }
+            btn.disabled = false;
+            btn.innerText = "CONFIRM PURCHASE";
+        }
+
+        window.onload = init;
+    </script>
+</body>
+
+</html>
